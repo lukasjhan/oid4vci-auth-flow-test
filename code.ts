@@ -18,7 +18,7 @@ const key = {
 };
 
 const redirected_uri =
-  "io.mosip.residentapp.inji://oauthredirect?code=EfIYfPXL9XoxIesqY7S61E-hyW5vt-ULmKxwtkZfDaP&state=2LE3_3ULiVxBwrZYed5sJpzMm9mpy21C2UG2Mvwun3Y&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
+  "io.mosip.residentapp.inji://oauthredirect?code=tFBRgK_H1ox0rL4w0qW-6tdpNskPy76O7DPvXTA_aW0&state=tFx35iAEfbVJkiJ-pAuVZwl-o2plsV111WzIuHGUJ-E&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
 
 (async () => {
   try {
@@ -34,10 +34,8 @@ const redirected_uri =
         code,
         code_verifier,
         redirect_uri: "io.mosip.residentapp.inji://oauthredirect",
-        authorization_details: JSON.stringify({
-          type: "openid_credential",
-          credential_configuration_id: "arf-pid-sd-jwt-dc-sd-jwt",
-        }),
+        resource:
+          "https://funke.animo.id/oid4vci/188e2459-6da8-4431-9062-2fcdac274f41",
       },
       {
         headers: {

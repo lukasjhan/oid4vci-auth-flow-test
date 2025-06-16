@@ -14,7 +14,7 @@ function codeChallenge(code_verifier: string) {
   return uint8ArrayToBase64Url(sha256(code_verifier));
 }
 
-const uuid = "517e63f3-d806-4180-a80b-960c38aaf101";
+const uuid = "9f9b88f8-4400-4b47-b59e-cccbfbff99d9";
 
 const key = {
   kty: "EC",
