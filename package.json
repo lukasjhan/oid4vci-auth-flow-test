@@ -1,0 +1,22 @@
+{
+  "name": "animo_test",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx test.ts",
+    "code": "tsx code.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@sd-jwt/hash": "^0.10.0",
+    "@sd-jwt/utils": "^0.10.0",
+    "@types/node": "^24.0.1",
+    "axios": "^1.10.0",
+    "jose": "^6.0.11",
+    "tsx": "^4.20.3"
+  }
+}
