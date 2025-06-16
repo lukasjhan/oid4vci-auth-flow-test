@@ -6,6 +6,7 @@ import { uint8ArrayToBase64Url } from "@sd-jwt/utils";
 import { sha256 } from "@sd-jwt/hash";
 
 function genCodeVerifier() {
+  return "QlYd78r1CttqbH2CUhOGD5O_saCQBRd00_cZ1J92oLg";
   return uint8ArrayToBase64Url(randomBytes(32));
 }
 
@@ -13,7 +14,7 @@ function codeChallenge(code_verifier: string) {
   return uint8ArrayToBase64Url(sha256(code_verifier));
 }
 
-const uuid = "5c74b23d-31ed-4aca-9d8a-87bae2fbdd03";
+const uuid = "517e63f3-d806-4180-a80b-960c38aaf101";
 
 const key = {
   kty: "EC",
@@ -54,7 +55,7 @@ const key = {
       "authorization_details",
       JSON.stringify({
         type: "openid_credential",
-        credential_configuration_id: "arf-pid-sd-jwt",
+        credential_configuration_id: "arf-pid-sd-jwt-dc-sd-jwt",
       })
     );
 

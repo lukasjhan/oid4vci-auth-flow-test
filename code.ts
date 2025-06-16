@@ -17,20 +17,18 @@ const key = {
   alg: "ES256",
 };
 
+const redirected_uri =
+  "io.mosip.residentapp.inji://oauthredirect?code=EfIYfPXL9XoxIesqY7S61E-hyW5vt-ULmKxwtkZfDaP&state=2LE3_3ULiVxBwrZYed5sJpzMm9mpy21C2UG2Mvwun3Y&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
+
 (async () => {
   try {
-    const redirected_uri =
-      "io.mosip.residentapp.inji://oauthredirect?code=fNpq7bg4nU71j3TefqRZOmEF9K54xMsBJwJEC1hCgZ-&state=6Qzc_CINxjElxHG1njYgrPPm4Q91618JYv-TObne5IQ&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
-
-    const code_verifier = "jwfdkip666Mqk4FP9rI5NXSc5WcQzX39sYz8fVDI0uM";
-    const issuer_state = "6Qzc_CINxjElxHG1njYgrPPm4Q91618JYv-TObne5IQ";
-
+    const code_verifier = "QlYd78r1CttqbH2CUhOGD5O_saCQBRd00_cZ1J92oLg";
     const code = new URL(redirected_uri).searchParams.get("code");
 
     console.log({ code });
 
     const token = await axios.post(
-      `https://funke.animo.id/oid4vci/188e2459-6da8-4431-9062-2fcdac274f41/token`,
+      `https://funke.animo.id/provider/token`,
       {
         grant_type: "authorization_code",
         code,
@@ -38,7 +36,7 @@ const key = {
         redirect_uri: "io.mosip.residentapp.inji://oauthredirect",
         authorization_details: JSON.stringify({
           type: "openid_credential",
-          credential_configuration_id: "arf-pid-sd-jwt",
+          credential_configuration_id: "arf-pid-sd-jwt-dc-sd-jwt",
         }),
       },
       {
@@ -48,8 +46,16 @@ const key = {
       }
     );
 
-    const { access_token, c_nonce } = token.data;
-    console.log({ access_token, c_nonce });
+    const { access_token, id_token } = token.data;
+    console.log({ token: token.data, access_token });
+
+    const {
+      data: { c_nonce },
+    } = await axios.post(
+      "https://funke.animo.id/oid4vci/188e2459-6da8-4431-9062-2fcdac274f41/nonce"
+    );
+
+    console.log({ c_nonce });
 
     const jwt = new SignJWT({
       aud: "https://funke.animo.id/oid4vci/188e2459-6da8-4431-9062-2fcdac274f41",
