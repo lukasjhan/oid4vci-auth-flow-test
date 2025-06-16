@@ -18,7 +18,7 @@ const key = {
 };
 
 const redirected_uri =
-  "io.mosip.residentapp.inji://oauthredirect?code=tFBRgK_H1ox0rL4w0qW-6tdpNskPy76O7DPvXTA_aW0&state=tFx35iAEfbVJkiJ-pAuVZwl-o2plsV111WzIuHGUJ-E&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
+  "io.mosip.residentapp.inji://oauthredirect?code=t7Rmu062UCejNhs40y1qypQu1Q47zjBI6x__0EmpNsp&state=iT2gF-2pwZa9ma_aN4MEafdvFjsPdFzae-iUG4li4hE&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
 
 (async () => {
   try {

@@ -14,7 +14,7 @@ function codeChallenge(code_verifier: string) {
   return uint8ArrayToBase64Url(sha256(code_verifier));
 }
 
-const uuid = "9f9b88f8-4400-4b47-b59e-cccbfbff99d9";
+const uuid = "ea4e1ece-9610-4f16-b9a6-4f940b703a53";
 
 const key = {
   kty: "EC",
@@ -58,6 +58,11 @@ const key = {
         credential_configuration_id: "arf-pid-sd-jwt-dc-sd-jwt",
       })
     );
+    url.searchParams.set(
+      "resource",
+      "https://funke.animo.id/oid4vci/188e2459-6da8-4431-9062-2fcdac274f41"
+    );
+    url.searchParams.set("issuer_state", issuer_state);
 
     const loginUrl = url.href;
     console.log({ loginUrl, code_verifier, issuer_state });
