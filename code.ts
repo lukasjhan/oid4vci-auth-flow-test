@@ -18,7 +18,7 @@ const key = {
 };
 
 const redirected_uri =
-  "io.mosip.residentapp.inji://oauthredirect?code=t7Rmu062UCejNhs40y1qypQu1Q47zjBI6x__0EmpNsp&state=iT2gF-2pwZa9ma_aN4MEafdvFjsPdFzae-iUG4li4hE&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
+  "io.mosip.residentapp.inji://oauthredirect?code=-XZHUYROOeZr_lWcMLXyy4u4Ja10FDXh4ELEbX100zy&state=ZcTi8RaECvIEzZM94YvMOxdWlXmDz9ZMvPF_aA75tLk&iss=https%3A%2F%2Ffunke.animo.id%2Fprovider";
 
 (async () => {
   try {
@@ -79,7 +79,7 @@ const redirected_uri =
     const credential = await axios.post(
       "https://funke.animo.id/oid4vci/188e2459-6da8-4431-9062-2fcdac274f41/credential",
       {
-        credential_configuration_id: "arf-pid-sd-jwt-dc-sd-jwt",
+        credential_configuration_id: "arf-pid-sd-jwt",
         proof: {
           proof_type: "jwt",
           jwt: proof,

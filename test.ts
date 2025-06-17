@@ -14,7 +14,7 @@ function codeChallenge(code_verifier: string) {
   return uint8ArrayToBase64Url(sha256(code_verifier));
 }
 
-const uuid = "ea4e1ece-9610-4f16-b9a6-4f940b703a53";
+const uuid = "4d775e1d-733a-4cf4-b624-8152897e4788";
 
 const key = {
   kty: "EC",
@@ -55,7 +55,7 @@ const key = {
       "authorization_details",
       JSON.stringify({
         type: "openid_credential",
-        credential_configuration_id: "arf-pid-sd-jwt-dc-sd-jwt",
+        credential_configuration_id: "arf-pid-sd-jwt",
       })
     );
     url.searchParams.set(
